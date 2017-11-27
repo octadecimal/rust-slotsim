@@ -1,0 +1,6 @@
+[package]
+name = "rust-slotsim"
+version = "0.1.0"
+authors = ["Dylan Heyes <dheyes@gmail.com>"]
+
+[dependencies]
