@@ -4,3 +4,7 @@ version = "0.1.0"
 authors = ["Dylan Heyes <dheyes@gmail.com>"]
 
 [dependencies]
+clap = "2.27.1"
+serde = "1.0.21"
+serde_json = "1.0.6"
+serde_derive = "1.0.21"
