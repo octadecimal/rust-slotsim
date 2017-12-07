@@ -1,0 +1,62 @@
+{
+  "population": 100,
+  "precision": 2500000,
+  "mutation": 0.05,
+  "generations": 3,
+
+  "columns": 5,
+  "rows": 3,
+
+  "target_rtp": 0.95,
+  "min_rtp": 0.92,
+  "max_rtp": 0.98,
+
+  "target_winrate": 0.45,
+  "min_winrate": 0.38,
+  "max_winrate": 0.50,
+
+  "min_hitrate": 0.0125,
+
+  "min_reelstrip_length": 10,
+  "max_reelstrip_length": 50,
+
+  "symbols": [
+    { "name": "P1", "pays": [0,0,25,50,100], "wild": false, "scatter": false },
+    { "name": "P2", "pays": [0,0,25,50,100], "wild": false, "scatter": false },
+    { "name": "P3", "pays": [0,0,25,50,100], "wild": false, "scatter": false },
+    { "name": "P4", "pays": [0,0,25,50,100], "wild": false, "scatter": false },
+    { "name": "P5", "pays": [0,0,25,50,100], "wild": false, "scatter": false },
+    { "name": "P6", "pays": [0,0,25,50,100], "wild": false, "scatter": false },
+    { "name": "P7", "pays": [0,0,25,50,100], "wild": false, "scatter": false },
+    { "name": "W1", "pays": [0,0,25,50,100], "wild": true, "scatter": false },
+    { "name": "S1", "pays": [0,0,25,50,100], "wild": false, "scatter": true }
+  ],
+
+  "lines": [
+    [1,1,1,1,1],
+    [0,0,0,0,0],
+    [2,2,2,2,2],
+    [0,1,2,1,0],
+    [2,1,0,1,2],
+    [0,0,1,2,2],
+    [2,2,1,0,0],
+    [1,0,1,2,1],
+    [1,2,1,0,1],
+    [0,1,1,1,2],
+    [2,1,1,1,0],
+    [1,0,0,1,2],
+    [1,2,2,1,0],
+    [1,1,0,1,2],
+    [1,1,2,1,0],
+    [0,0,1,2,1],
+    [2,2,1,0,1],
+    [1,0,1,2,2],
+    [1,2,1,0,0],
+    [0,0,0,1,2],
+    [2,2,2,1,0],
+    [0,1,2,2,2],
+    [2,1,0,0,0],
+    [0,1,0,1,0],
+    [2,1,2,1,2]
+  ]
+}

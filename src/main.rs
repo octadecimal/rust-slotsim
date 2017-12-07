@@ -1,29 +1,25 @@
-extern crate clap;
-extern crate serde;
-extern crate serde_json;
 #[macro_use]
 extern crate serde_derive;
 
-mod config;
+extern crate clap;
+extern crate threadpool;
+extern crate num_cpus;
+
+mod settings;
+mod factory;
+mod types;
+mod machine;
 mod simulator;
-mod slots;
-mod state;
 
 use clap::{Arg, App};
-use config::Settings;
+use machine::Machine;
+use settings::Settings;
 use simulator::Simulator;
-use state::State;
+use factory::create_machines;
 
-
-/// Entry point.
 fn main() {
-    let state = initialize_state();
-    let simulator = initialize_simulator();
-}
 
-/// Initializes the application state.
-fn initialize_state() -> State {
-    // Parse command line arguments
+    // Handle command line arguments
     let args = App::new("rust-slotsim")
         .version("0.1.0")
         .author("Dylan Heyes")
@@ -36,12 +32,32 @@ fn initialize_state() -> State {
             .takes_value(true))
         .get_matches();
 
-    // Create state
-    let settings = config::load(args.value_of("config").unwrap());
-    State::new(settings)
-}
+    // Get settings
+    let settings = Settings::new(args.value_of("config").unwrap());
 
-/// Initializes the simulator.
-fn initialize_simulator() -> Simulator {
-    Simulator::new()
+    // Create simulate
+    let simulator = Simulator::new(num_cpus::get());
+
+    // Generation counter
+    let mut generation = 0;
+
+    // Application loop
+    loop {
+        generation = generation + 1;
+
+        let mut machines;
+
+        if generation == 1 {
+            machines = create_machines(&settings);
+        } else {
+            machines = create_machines(&settings);
+        }
+
+        // Simulate generation
+        let gen = simulator.simulate(&settings, &machines);
+        println!("===============================================================================");
+        println!("{}", generation);
+        println!("===============================================================================");
+    }
+
 }
