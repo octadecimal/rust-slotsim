@@ -9,12 +9,16 @@ extern crate serde_json;
 extern crate threadpool;
 
 mod evaluators;
+mod genetics;
 mod settings;
 mod slots;
 
 use clap::{Arg, App};
+use genetics::*;
 use evaluators::*;
 use settings::Settings;
+use slots::*;
+
 
 /// Application entry point.
 pub fn main() {
@@ -48,4 +52,8 @@ pub fn main() {
     for eval in &evals {
         eval.evaluate();
     }
+
+    // Test gene to phenotype (machine)
+    let gene = Gene::new(settings.clone());
+    let machine = gene.to_phenotype();
 }
