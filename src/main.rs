@@ -12,12 +12,14 @@ mod evaluators;
 mod genetics;
 mod settings;
 mod slots;
+mod tools;
 
 use clap::{Arg, App};
 use genetics::*;
 use evaluators::*;
 use settings::Settings;
 use slots::*;
+use tools::*;
 
 
 /// Application entry point.

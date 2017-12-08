@@ -1,5 +1,6 @@
 use settings::Settings;
 use slots::*;
+use tools::{range, range_usize, next_f32};
 
 pub struct Gene {
     settings: Settings,
@@ -10,7 +11,7 @@ impl Gene {
 
     /// Creates a new gene structure.
     pub fn new(settings: Settings) -> Gene {
-        let reelstrips = Vec::new();
+        let reelstrips = get_reelstrip_genotypes(&settings);
         Gene { settings, reelstrips }
     }
 
@@ -45,10 +46,45 @@ impl Gene {
         let reelstrip = &self.reelstrips[index];
 
         for i in 0..reelstrip.len() {
-            let symbol_id: usize = reelstrip[i] as usize;
-            output.push(self.settings.symbols[symbol_id].clone());
+            let symbol_id = reelstrip[i];
+            if symbol_id > -1 {
+                output.push(self.settings.symbols[symbol_id as usize].clone());
+            }
         }
-
         return output;
     }
+}
+
+/// Generates reelstrip phenotypes for this gene.
+fn get_reelstrip_genotypes(settings: &Settings) -> Vec<Vec<i32>> {
+    let mut output = Vec::new();
+
+    for i in 0..settings.config.columns {
+        output.push(get_reelstrip_genotype(&settings));
+    }
+
+    return output;
+}
+
+/// Generates a reelstrip phenotype for this gene.
+fn get_reelstrip_genotype(settings: &Settings) -> Vec<i32> {
+    let mut dna: Vec<i32> = vec![-1; settings.config.max_reelstrip_length];
+    let mut n_insertions = range_usize(settings.config.min_reelstrip_length, settings.config.max_reelstrip_length + 1);
+
+    for i in 0..n_insertions {
+        let mut index = 0;
+
+        loop {
+            let random_index = range_usize(0, settings.config.max_reelstrip_length);
+            if dna[random_index] == -1 {
+                index = random_index;
+                break;
+            }
+        }
+
+        let symbol_id = range_usize(0, settings.symbols.len());
+        dna[index] = symbol_id as i32;
+    }
+
+    return dna;
 }

@@ -22,8 +22,8 @@ pub struct Config {
     pub min_winrate: f32,
     pub max_winrate: f32,
     pub min_hitrate: f32,
-    pub min_reelstrip_length: i32,
-    pub max_reelstrip_length: i32,
+    pub min_reelstrip_length: usize,
+    pub max_reelstrip_length: usize,
     pub symbols: Vec<SymbolConfig>,
     pub lines: Vec<Vec<i32>>
 }
