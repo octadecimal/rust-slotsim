@@ -3,16 +3,18 @@ extern crate serde_json;
 
 use std::fs::File;
 use std::io::prelude::*;
+use slots::*;
 
 
-#[derive(Debug, Serialize, Deserialize)]
-pub struct Settings {
+/// Configuration structure.
+#[derive(Debug, Serialize, Deserialize, Clone)]
+pub struct Config {
     pub population: usize,
     pub precision: usize,
     pub mutation: f32,
     pub generations: i32,
-    pub columns: i32,
-    pub rows: i32,
+    pub columns: usize,
+    pub rows: usize,
     pub target_rtp: f32,
     pub min_rtp: f32,
     pub max_rtp: f32,
@@ -22,32 +24,101 @@ pub struct Settings {
     pub min_hitrate: f32,
     pub min_reelstrip_length: i32,
     pub max_reelstrip_length: i32,
-    pub symbols: Vec<SymbolSettings>,
+    pub symbols: Vec<SymbolConfig>,
     pub lines: Vec<Vec<i32>>
 }
 
-impl Settings {
-    pub fn new(path: &str) -> Settings {
-        // Open file
-        let mut file = File::open(path)
-            .expect("Failed to open config");
 
-        // Read file
-        let mut data = String::new();
-        file.read_to_string(&mut data)
-            .expect("Failed to read string");
-
-        let settings:Settings = serde_json::from_str(&data)
-            .expect("Failed loading json");
-
-        return settings;
-    }
-}
-
-#[derive(Debug, Serialize, Deserialize)]
-pub struct SymbolSettings {
+/// Symbol configuration structure.
+#[derive(Debug, Serialize, Deserialize, Clone)]
+pub struct SymbolConfig {
     pub name: String,
     pub pays: Vec<i32>,
     pub wild: bool,
     pub scatter: bool
+}
+
+
+/// Settings struct. Contains configuration values, as well as additional
+/// helper values that are derived from the configuration.
+#[derive(Debug, Clone)]
+pub struct Settings {
+    pub config: Config,
+    pub symbols: Vec<Symbol>,
+    pub win_scenarios: Vec<WinScenario>
+}
+
+/// Settings implementation.
+impl Settings {
+    pub fn new(path: &str) -> Settings {
+
+        let mut file = File::open(path)
+            .expect("Failed to open config");
+
+        let mut data = String::new();
+
+        file.read_to_string(&mut data)
+            .expect("Failed to read string");
+
+        let config:Config = serde_json::from_str(&data)
+            .expect("Failed loading json");
+
+        let symbols = generate_symbols(&config);
+
+        let mut win_scenarios = generate_win_scenarios(&config);
+        win_scenarios.sort_by(|a, b| b.pay.cmp(&a.pay));
+
+        Settings { config, symbols, win_scenarios }
+    }
+}
+
+
+/// Generates the symbol types from the configuration.
+fn generate_symbols(config: &Config) -> Vec<Symbol> {
+    let mut output = Vec::new();
+    for i in 0..config.symbols.len() {
+        let id = 0;
+        let name = &config.symbols[i].name;
+        let wild = &config.symbols[i].wild;
+        let scatter = &config.symbols[i].scatter;
+        let multiplier = 1;
+        output.push(Symbol::new(id.clone(), name.clone(), wild.clone(), scatter.clone(), multiplier.clone()));
+    }
+    return output;
+}
+
+
+/// Generates the win scenarios from the configuration.
+fn generate_win_scenarios(config: &Config) -> Vec<WinScenario> {
+    let mut output = Vec::new();
+
+    for i in 0..config.symbols.len() {
+        for j in 0..config.symbols[i].pays.len() {
+            let symbol_id = i;
+            let symbol_count = j+1;
+            let pay = config.symbols[i].pays[j];
+
+            if pay > 0 {
+                output.push(generate_win_scenario(&config, symbol_id, symbol_count, pay));
+            }
+        }
+    }
+
+    return output;
+}
+
+/// Generates a win scenario.
+fn generate_win_scenario(config: &Config, symbol_id: usize, symbol_count: usize, pay: i32) -> WinScenario {
+
+    let mut sequence = vec![0; config.columns];
+    for i in 0..symbol_count {
+        sequence[i] = 1;
+    }
+
+    let win_type = 1;
+
+    let scenario = WinScenario::new(symbol_id, sequence, symbol_count, pay, win_type);
+    println!("{:?}", scenario);
+
+    return scenario;
 }
