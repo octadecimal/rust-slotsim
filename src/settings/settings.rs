@@ -4,6 +4,8 @@ extern crate serde_json;
 use std::collections::HashMap;
 use std::fs::File;
 use std::io::prelude::*;
+
+use evaluators::*;
 use slots::*;
 
 
@@ -46,7 +48,9 @@ pub struct SymbolConfig {
 pub struct Settings {
     pub config: Config,
     pub symbols: Vec<Symbol>,
-    pub win_scenarios: Vec<WinScenario>
+    pub win_scenarios: Vec<WinScenario>,
+    pub payline_evaluator: PaylineEvaluator,
+    pub scatter_evaluator: ScatterEvaluator
 }
 
 /// Settings implementation.
@@ -69,7 +73,10 @@ impl Settings {
         let mut win_scenarios = generate_win_scenarios(&config);
         win_scenarios.sort_by(|a, b| b.pay.cmp(&a.pay));
 
-        Settings { config, symbols, win_scenarios }
+        let payline_evaluator = PaylineEvaluator::new(/*config.lines.clone()*/);
+        let scatter_evaluator = ScatterEvaluator::new();
+
+        Settings { config, symbols, win_scenarios, payline_evaluator, scatter_evaluator }
     }
 }
 

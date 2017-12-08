@@ -37,12 +37,12 @@ pub fn main() {
 
     let settings = Settings::new(args.value_of("config").unwrap());
 
-    println!("{:?}", settings);
-    println!("{:?} bytes", std::mem::size_of_val(&settings));
+    //println!("{:?}", settings);
+    //println!("{:?} bytes", std::mem::size_of_val(&settings));
 
     // Test evaluators and polymorphism
     let mut evals: Vec<Box<Evaluator>> = Vec::new();
-    let e1 = PaylineEvaluator::new();
+    let e1 = PaylineEvaluator::new(/*settings.config.lines.clone()*/);
     let e2 = ScatterEvaluator::new();
     evals.push(Box::new(e1));
     evals.push(Box::new(e2));
@@ -62,5 +62,5 @@ pub fn main() {
         let round_result = machine.start_round();
     }
 
-    println!("{:?}", machine);
+    //println!("{:?}", machine);
 }

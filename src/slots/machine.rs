@@ -1,3 +1,4 @@
+use evaluators::Evaluator;
 use settings::Settings;
 use slots::*;
 use tools::*;

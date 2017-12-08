@@ -1,6 +1,7 @@
 use super::Evaluator;
 use slots::*;
 
+#[derive(Debug, Clone)]
 pub struct ScatterEvaluator {
 
 }
