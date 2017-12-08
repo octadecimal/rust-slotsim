@@ -1,7 +1,9 @@
 mod machine;
+mod round_result;
 mod symbol;
-mod winscenario;
+mod win_scenario;
 
 pub use self::machine::Machine;
+pub use self::round_result::RoundResult;
 pub use self::symbol::Symbol;
-pub use self::winscenario::WinScenario;
+pub use self::win_scenario::WinScenario;

@@ -18,8 +18,6 @@ use clap::{Arg, App};
 use genetics::*;
 use evaluators::*;
 use settings::Settings;
-use slots::*;
-use tools::*;
 
 
 /// Application entry point.
@@ -58,4 +56,11 @@ pub fn main() {
     // Test gene to phenotype (machine)
     let gene = Gene::new(settings.clone());
     let machine = gene.to_phenotype();
+
+    // Test spins
+    for _ in 0..1 {
+        let round_result = machine.start_round();
+    }
+
+    println!("{:?}", machine);
 }

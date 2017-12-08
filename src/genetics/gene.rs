@@ -17,12 +17,13 @@ impl Gene {
 
     /// Returns the phenotype (machine) as described by this gene.
     pub fn to_phenotype(&self) -> Machine {
+        let settings = self.settings.clone();
         let symbols = self.settings.symbols.clone();
         let win_scenarios = self.settings.win_scenarios.clone();
         let lines = self.settings.config.lines.clone();
         let reel_strips = self.get_reelstrip_phenotypes();
 
-        let machine = Machine::new(symbols, win_scenarios, lines, reel_strips);
+        let machine = Machine::new(settings, symbols, win_scenarios, lines, reel_strips);
 
         return machine;
     }
@@ -59,7 +60,7 @@ impl Gene {
 fn get_reelstrip_genotypes(settings: &Settings) -> Vec<Vec<i32>> {
     let mut output = Vec::new();
 
-    for i in 0..settings.config.columns {
+    for _ in 0..settings.config.columns {
         output.push(get_reelstrip_genotype(&settings));
     }
 
@@ -69,10 +70,10 @@ fn get_reelstrip_genotypes(settings: &Settings) -> Vec<Vec<i32>> {
 /// Generates a reelstrip phenotype for this gene.
 fn get_reelstrip_genotype(settings: &Settings) -> Vec<i32> {
     let mut dna: Vec<i32> = vec![-1; settings.config.max_reelstrip_length];
-    let mut n_insertions = range_usize(settings.config.min_reelstrip_length, settings.config.max_reelstrip_length + 1);
+    let n_insertions = range_usize(settings.config.min_reelstrip_length, settings.config.max_reelstrip_length + 1);
 
-    for i in 0..n_insertions {
-        let mut index = 0;
+    for _ in 0..n_insertions {
+        let index;
 
         loop {
             let random_index = range_usize(0, settings.config.max_reelstrip_length);
