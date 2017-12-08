@@ -4,11 +4,11 @@ use tools::*;
 
 #[derive(Debug)]
 pub struct Machine {
-    pub settings: Settings,
-    pub symbols: Vec<Symbol>,
-    pub win_scenarios: Vec<WinScenario>,
-    pub lines: Vec<Vec<i32>>,
-    pub reelstrips: Vec<Vec<Symbol>>
+    settings: Settings,
+    symbols: Vec<Symbol>,
+    win_scenarios: Vec<WinScenario>,
+    lines: Vec<Vec<i32>>,
+    reelstrips: Vec<Vec<Symbol>>
 }
 
 impl Machine {
