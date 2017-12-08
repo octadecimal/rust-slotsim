@@ -49,6 +49,7 @@ pub struct Settings {
     pub config: Config,
     pub symbols: Vec<Symbol>,
     pub win_scenarios: Vec<WinScenario>,
+    //pub evaluators: Vec<Box<Evaluator>>,
     pub payline_evaluator: PaylineEvaluator,
     pub scatter_evaluator: ScatterEvaluator
 }
@@ -73,10 +74,11 @@ impl Settings {
         let mut win_scenarios = generate_win_scenarios(&config);
         win_scenarios.sort_by(|a, b| b.pay.cmp(&a.pay));
 
+        let evaluators: Vec<Box<Evaluator>> = Vec::new();
         let payline_evaluator = PaylineEvaluator::new(/*config.lines.clone()*/);
         let scatter_evaluator = ScatterEvaluator::new();
 
-        Settings { config, symbols, win_scenarios, payline_evaluator, scatter_evaluator }
+        Settings { config, symbols, win_scenarios, /*evaluators,*/ payline_evaluator, scatter_evaluator }
     }
 }
 
