@@ -2,24 +2,30 @@
 extern crate serde_derive;
 
 extern crate clap;
-extern crate threadpool;
 extern crate num_cpus;
+extern crate rand;
+extern crate serde;
+extern crate serde_json;
+extern crate threadpool;
 
+mod genetics;
+mod machines;
 mod settings;
-mod factory;
-mod types;
-mod machine;
-mod simulator;
+mod simulation;
+mod slots;
+mod utils;
 
 use clap::{Arg, App};
-use machine::Machine;
+use genetics::{Gene, Breeder, ReelStripGenome};
+use machines::Machine;
 use settings::Settings;
-use simulator::Simulator;
-use factory::create_machines;
+use simulation::RoundResult;
+use simulation::Simulator;
+use slots::Symbol;
+use utils::range;
 
-fn main() {
 
-    // Handle command line arguments
+pub fn main() {
     let args = App::new("rust-slotsim")
         .version("0.1.0")
         .author("Dylan Heyes")
@@ -32,32 +38,19 @@ fn main() {
             .takes_value(true))
         .get_matches();
 
-    // Get settings
     let settings = Settings::new(args.value_of("config").unwrap());
 
-    // Create simulate
-    let simulator = Simulator::new(num_cpus::get());
+    let symbol = Symbol::new();
+    let machine = Machine::new();
+    let simulator = Simulator::new();
+    let round_result = RoundResult::new();
 
-    // Generation counter
-    let mut generation = 0;
+    let gene = Gene::new(&settings);
 
-    // Application loop
-    loop {
-        generation = generation + 1;
+    let a = ReelStripGenome::new(&settings);
+    println!("{:?}", a.dna);
+    let b = ReelStripGenome::new(&settings);
+    println!("{:?}", b.dna);
 
-        let mut machines;
-
-        if generation == 1 {
-            machines = create_machines(&settings);
-        } else {
-            machines = create_machines(&settings);
-        }
-
-        // Simulate generation
-        let gen = simulator.simulate(&settings, &machines);
-        println!("===============================================================================");
-        println!("{}", generation);
-        println!("===============================================================================");
-    }
-
+    let c = ReelStripGenome::breed(&settings, &a, &b);
 }

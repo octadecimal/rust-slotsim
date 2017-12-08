@@ -17,8 +17,8 @@
 
   "min_hitrate": 0.0125,
 
-  "min_reelstrip_length": 10,
-  "max_reelstrip_length": 50,
+  "min_reelstrip_length": 15,
+  "max_reelstrip_length": 40,
 
   "symbols": [
     { "name": "P1", "pays": [0,0,25,50,100], "wild": false, "scatter": false },
